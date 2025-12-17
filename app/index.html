@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intercambio de Datos JSON</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <main class="app-wrapper">
+      <header class="app-header">
+        <h1>Intercambio de Datos JSON</h1>
+        <p class="subtitle">Comunicación Cliente ↔ Servidor</p>
+      </header>
+
+      <div class="config-panel">
+        <div class="config-group">
+          <span class="config-label">Seleccionar Usuario:</span>
+          <select id="selectorUsuario" disabled>
+            <option value="">Obteniendo datos...</option>
+          </select>
+        </div>
+
+        <div class="config-group">
+          <span class="config-label">Propiedad:</span>
+          <select id="selectorPropiedad"></select>
+
+          <div id="contenedorSubpropiedades" class="subpropiedades"></div>
+
+          <span class="config-label">Modificar:</span>
+          <select id="tipoModificacion">
+            <option value="value">Valor</option>
+            <option value="key">Clave</option>
+          </select>
+
+          <input
+            type="text"
+            id="inputNuevoValor"
+            placeholder="Ingrese nuevo valor o clave"
+          />
+        </div>
+
+        <div class="config-group">
+          <span class="config-label">Flujo:</span>
+          <div class="flujo-controles">
+            <select id="flujoSeleccionado">
+              <option value="cliente-servidor">Cliente → Servidor</option>
+              <option value="servidor-cliente">Servidor → Cliente</option>
+            </select>
+            <button class="boton-transmitir" id="btnTransmitir">Transmitir</button>
+            <button class="boton-modificar" id="btnModificar">Modificar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="zona-comunicacion">
+        <article class="caja-entidad">
+          <header class="entidad-titulo">
+            <span>CLIENTE</span>
+          </header>
+          <div class="entidad-cuerpo">
+            <div class="lista-eventos" id="eventosCliente"></div>
+            <div class="registro-mensajes" id="mensajesCliente"></div>
+          </div>
+        </article>
+
+        <article class="caja-entidad">
+          <header class="entidad-titulo">
+            <span>SERVIDOR</span>
+          </header>
+          <div class="entidad-cuerpo">
+            <div class="lista-eventos" id="eventosServidor"></div>
+            <div class="registro-mensajes" id="mensajesServidor"></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="zona-estados">
+        <div class="visor-estado">
+          <header class="estado-titulo">
+            <span>Datos del Cliente</span>
+          </header>
+          <pre class="visor-json" id="jsonCliente"></pre>
+        </div>
+
+        <div class="visor-estado">
+          <header class="estado-titulo">
+            <span>Datos del Servidor</span>
+          </header>
+          <pre class="visor-json" id="jsonServidor"></pre>
+        </div>
+      </div>
+
+      <textarea id="areaOculta" class="oculto"></textarea>
+      <pre id="salidaOculta" class="oculto"></pre>
+      <pre id="resultadoOculto" class="oculto"></pre>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
